@@ -1,0 +1,459 @@
+{
+  "title": "Manusia di Tengah Perubahan Zaman",
+  "description": "Dokumenter reflektif tentang manusia dan perubahan.",
+  "duration": 150,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "theme": {
+    "text": "#f6f1e9",
+    "accent": "#ffc36b",
+    "shadow": "#070a14"
+  },
+  "subtitles": {
+    "enabled": true
+  },
+  "audio": {
+    "enabled": true,
+    "music": null,
+    "musicVolume": 0.8,
+    "narrationDir": null,
+    "ducking": 0.65
+  },
+  "visualizer": true,
+  "output": "manusia-perubahan-zaman.mp4",
+  "scenes": [
+    {
+      "id": "fajar",
+      "duration": 12.5,
+      "visual": "dawn",
+      "background": [
+        "#0b1030",
+        "#6b3f5e"
+      ],
+      "kicker": "Prolog",
+      "title": "{title}",
+      "narration": "Setiap pagi, matahari terbit di tempat yang sama. Tetapi dunia yang disinarinya tidak pernah benar-benar sama.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 30,
+          "zoom": 1.0
+        },
+        "to": {
+          "x": 0,
+          "y": -20,
+          "zoom": 1.14
+        }
+      },
+      "transitionIn": "fade",
+      "transitionOut": "zoom",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "boom"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "akar",
+      "duration": 12.5,
+      "visual": "village",
+      "background": [
+        "#101a3c",
+        "#38456e"
+      ],
+      "kicker": "Akar",
+      "title": "Dulu, dunia seluas kampung halaman",
+      "narration": "Dahulu, hidup bergerak seirama musim. Kabar berjalan sejauh langkah kaki, dan setiap wajah punya nama.",
+      "camera": {
+        "from": {
+          "x": -50,
+          "y": 0,
+          "zoom": 1.1
+        },
+        "to": {
+          "x": 50,
+          "y": 0,
+          "zoom": 1.1
+        }
+      },
+      "transitionIn": "zoom",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        },
+        {
+          "at": 3,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "waktu",
+      "duration": 12.5,
+      "visual": "clock",
+      "background": [
+        "#171232",
+        "#3c2a52"
+      ],
+      "kicker": "Waktu",
+      "title": "Lalu jam mulai berlari",
+      "narration": "Pelan-pelan, waktu tidak lagi hanya ditandai terbit dan tenggelam. Ia dihitung, dijadwalkan, lalu dikejar.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0.92
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.15
+        }
+      },
+      "transitionIn": "iris",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "tick"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "mesin",
+      "duration": 12.5,
+      "visual": "gears",
+      "background": [
+        "#2a1822",
+        "#6e3b32"
+      ],
+      "kicker": "Industri",
+      "title": "Mesin mengubah cara kita bekerja",
+      "narration": "Mesin mengambil alih banyak tenaga. Produksi berlipat, dan manusia belajar mengikuti irama roda.",
+      "camera": {
+        "from": {
+          "x": 40,
+          "y": 20,
+          "zoom": 1.15
+        },
+        "to": {
+          "x": -30,
+          "y": -10,
+          "zoom": 1.0
+        }
+      },
+      "transitionIn": "slide",
+      "transitionOut": "wipe",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "boom"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "kota",
+      "duration": 12.5,
+      "visual": "city",
+      "background": [
+        "#0c1430",
+        "#2f4a75"
+      ],
+      "kicker": "Kota",
+      "title": "Cahaya yang tidak pernah padam",
+      "narration": "Kota tumbuh dan malam menjadi terang. Banyak orang pergi merantau, membawa harapan sekaligus rindu.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": -70,
+          "zoom": 1.05
+        },
+        "to": {
+          "x": 0,
+          "y": 30,
+          "zoom": 1.05
+        }
+      },
+      "transitionIn": "slide",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "jaringan",
+      "duration": 12.5,
+      "visual": "network",
+      "background": [
+        "#061a2e",
+        "#0f4a5c"
+      ],
+      "kicker": "Koneksi",
+      "title": "Jarak pun melipat",
+      "narration": "Jaringan menyambungkan benua dalam hitungan detik. Yang jauh terasa dekat, hampir tanpa jeda.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.22
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0.98
+        }
+      },
+      "transitionIn": "zoom",
+      "transitionOut": "zoom",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        },
+        {
+          "at": 3,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "layar",
+      "duration": 12.5,
+      "visual": "screens",
+      "background": [
+        "#150f2e",
+        "#2c2558"
+      ],
+      "kicker": "Layar",
+      "title": "Dekat di layar, jauh di hati?",
+      "narration": "Namun di genggaman, perhatian kita diperebutkan. Kita bisa terhubung dengan ribuan orang dan tetap merasa sendiri.",
+      "camera": {
+        "from": {
+          "x": -20,
+          "y": -30,
+          "zoom": 1.0
+        },
+        "to": {
+          "x": 20,
+          "y": 20,
+          "zoom": 1.14
+        }
+      },
+      "transitionIn": "wipe",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "laju",
+      "duration": 12.5,
+      "visual": "charts",
+      "background": [
+        "#0d1b2a",
+        "#1f4068"
+      ],
+      "kicker": "Percepatan",
+      "title": "Perubahan kian cepat",
+      "narration": "Setiap lompatan datang lebih cepat daripada sebelumnya. Keahlian hari ini bisa terasa usang esok hari.",
+      "camera": {
+        "from": {
+          "x": -40,
+          "y": 0,
+          "zoom": 1.0
+        },
+        "to": {
+          "x": 40,
+          "y": -20,
+          "zoom": 1.1
+        }
+      },
+      "transitionIn": "slide",
+      "transitionOut": "slide",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "tick"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "cerdas",
+      "duration": 12.5,
+      "visual": "morph",
+      "background": [
+        "#12082b",
+        "#3a1c63"
+      ],
+      "kicker": "Kecerdasan buatan",
+      "title": "Ketika mesin belajar berpikir",
+      "narration": "Kini mesin bisa menulis, menggambar, dan menjawab. Pertanyaannya bergeser: apa yang tetap khas pada manusia?",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0.95
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.18
+        }
+      },
+      "transitionIn": "iris",
+      "transitionOut": "zoom",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "boom"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "keramaian",
+      "duration": 12.5,
+      "visual": "crowd",
+      "background": [
+        "#1b2140",
+        "#4b4a6b"
+      ],
+      "kicker": "Jeda",
+      "title": "Berhenti sejenak di tengah arus",
+      "narration": "Di tengah arus yang deras, berhenti bukan berarti tertinggal. Kadang itu cara kita menemukan arah.",
+      "camera": {
+        "from": {
+          "x": 60,
+          "y": 0,
+          "zoom": 1.08
+        },
+        "to": {
+          "x": -60,
+          "y": 0,
+          "zoom": 1.08
+        }
+      },
+      "transitionIn": "fade",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        },
+        {
+          "at": 3,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "pilihan",
+      "duration": 12.5,
+      "visual": "paths",
+      "background": [
+        "#10202b",
+        "#2d5560"
+      ],
+      "kicker": "Pilihan",
+      "title": "Arah tetap kita yang tentukan",
+      "narration": "Teknologi membuka banyak jalan. Tetapi nilai, empati, dan tanggung jawab menentukan jalan mana yang kita tempuh.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 60,
+          "zoom": 1.15
+        },
+        "to": {
+          "x": 0,
+          "y": -30,
+          "zoom": 1.0
+        }
+      },
+      "transitionIn": "wipe",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "at": 3,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "harapan",
+      "duration": 12.5,
+      "visual": "sprout",
+      "background": [
+        "#14233f",
+        "#b0694f"
+      ],
+      "kicker": "Epilog",
+      "title": "Tetap menjadi manusia",
+      "narration": "Zaman akan terus berubah. Semoga kita tumbuh bersamanya, tanpa kehilangan diri. Tetaplah menjadi manusia.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 20,
+          "zoom": 1.18
+        },
+        "to": {
+          "x": 0,
+          "y": -20,
+          "zoom": 1.0
+        }
+      },
+      "transitionIn": "zoom",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        },
+        {
+          "at": 3,
+          "type": "whoosh"
+        }
+      ]
+    }
+  ]
+}
