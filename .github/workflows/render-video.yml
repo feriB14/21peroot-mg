@@ -1,0 +1,89 @@
+name: Render Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_title:
+        description: Judul video (kosong = pakai judul di konfigurasi)
+        required: false
+        type: string
+      project_config:
+        description: Path file konfigurasi proyek
+        required: true
+        default: projects/default.json
+        type: string
+      preview_only:
+        description: Hanya preview resolusi rendah
+        type: boolean
+        default: false
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      # Input pengguna hanya lewat env, tidak pernah disisipkan ke skrip shell.
+      VIDEO_TITLE: ${{ inputs.video_title }}
+      PROJECT_CONFIG: ${{ inputs.project_config || 'projects/default.json' }}
+      PREVIEW: ${{ github.event_name == 'pull_request' || inputs.preview_only }}
+      RENDER_CONCURRENCY: 2
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -r requirements.txt
+          npm ci
+      - name: Lint, typecheck, test, validasi konfigurasi
+        run: |
+          mkdir -p output
+          set -o pipefail
+          { npm run lint && npm run typecheck && npm test && npm run validate; } 2>&1 | tee output/checks.log
+      - name: Preview
+        if: env.PREVIEW == 'true'
+        run: |
+          set -o pipefail
+          npm run preview 2>&1 | tee output/render.log
+      - name: Render penuh + audio + QC (FFprobe)
+        if: env.PREVIEW != 'true'
+        run: |
+          set -o pipefail
+          npm run render 2>&1 | tee output/render.log
+      - name: Upload video
+        uses: actions/upload-artifact@v7
+        with:
+          name: video-${{ github.run_number }}
+          path: |
+            output/*.mp4
+            output/*.srt
+            output/qc-report.txt
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Upload log bila gagal
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: render-logs-${{ github.run_number }}
+          path: |
+            output/*.log
+            output/qc-report.txt
+          retention-days: 7
+          if-no-files-found: ignore
