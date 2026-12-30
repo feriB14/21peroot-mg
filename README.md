@@ -46,3 +46,7 @@ Piper TTS tidak diintegrasikan: lisensi dataset suara `id_ID-news_tts` belum bis
 
 ## Belum ada
 Motion blur (menggandakan biaya render), suara narator, dan tracking kamera yang mengikuti objek (baru pan/zoom/parallax).
+
+## Panel web
+Aktifkan: Settings → Pages → Deploy from a branch → `main` / `/docs`. Buka https://ferib14.github.io/21peroot-mg/ , isi token fine-grained (repo ini saja, Contents: Read and write), unggah JSON dan TSX. Token tidak disimpan. Render otomatis berjalan setiap ada perubahan `projects/*.json` di `main`.
+Visual sendiri: `src/custom/<nama>.tsx` (lihat `cangkir.tsx`) lalu `"visual": "custom:<nama>"`. TSX dijalankan saat render, jadi unggah hanya kode yang Anda percaya.

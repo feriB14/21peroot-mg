@@ -10,7 +10,7 @@ const pose = z.object({ x: z.number().default(0), y: z.number().default(0), zoom
 export const sceneSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   duration: z.number().min(3).max(60),
-  visual: z.enum(VISUALS),
+  visual: z.union([z.enum(VISUALS), z.string().regex(/^custom:[a-z0-9-]+$/, 'visual custom harus custom:nama-file')]),
   background: z.tuple([color, color]),
   accent: color.optional(),
   kicker: z.string().max(40),

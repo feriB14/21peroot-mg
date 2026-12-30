@@ -5,7 +5,7 @@ import { Camera, Layer } from '../camera/Camera';
 import { Transition } from '../transitions/Transition';
 import { Heading } from '../components/Text';
 import { Grade, Particles, Subtitles, Visualizer } from '../components/Overlays';
-import { VISUAL_COMPONENTS } from '../scenes';
+import { getVisual } from '../scenes';
 import type { Cue } from '../subtitles/cues';
 import { buildTimeline } from './timeline';
 
@@ -17,7 +17,7 @@ export const Video: React.FC<VideoProps> = ({ project, cues, envelope }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: theme.shadow }}>
       {slots.map(({ scene, from, frames, length }, i) => {
-        const Visual = VISUAL_COMPONENTS[scene.visual];
+        const Visual = getVisual(scene.visual);
         const accent = scene.accent ?? theme.accent;
         return (
           <Sequence key={scene.id} from={from} durationInFrames={length} name={scene.id}>

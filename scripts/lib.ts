@@ -14,6 +14,10 @@ export function loadProject(file: string, title = process.env.VIDEO_TITLE): Proj
   const project = parseProject(data);
   const missing = [project.audio.music, project.audio.narrationDir].filter((p): p is string => !!p && !existsSync(p));
   if (project.audio.enabled && missing.length) throw new Error(`Asset tidak ditemukan: ${missing.join(', ')}`);
+  for (const { visual } of project.scenes) {
+    const name = visual.startsWith('custom:') && visual.slice(7);
+    if (name && !existsSync(`src/custom/${name}.tsx`)) throw new Error(`Visual tidak ditemukan: src/custom/${name}.tsx`);
+  }
   return project;
 }
 

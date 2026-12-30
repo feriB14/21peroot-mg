@@ -17,13 +17,16 @@ on:
         type: boolean
         default: false
   pull_request:
+  push:
+    branches: [main]
+    paths: ['projects/*.json']
 
 permissions:
   contents: read
 
 concurrency:
   group: render-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   render:
@@ -35,8 +38,11 @@ jobs:
       PROJECT_CONFIG: ${{ inputs.project_config || 'projects/default.json' }}
       PREVIEW: ${{ github.event_name == 'pull_request' || inputs.preview_only }}
       RENDER_CONCURRENCY: 2
+      BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -64,8 +70,15 @@ jobs:
       - name: Render penuh + audio + QC (FFprobe)
         if: env.PREVIEW != 'true'
         run: |
-          set -o pipefail
-          npm run render 2>&1 | tee output/render.log
+          set -eo pipefail
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            git diff --name-only --diff-filter=AMR "$BEFORE" "$GITHUB_SHA" -- 'projects/*.json' > output/configs.txt
+          else
+            printf '%s\n' "$PROJECT_CONFIG" > output/configs.txt
+          fi
+          while IFS= read -r config; do
+            PROJECT_CONFIG="$config" npm run render 2>&1 | tee -a output/render.log
+          done < output/configs.txt
       - name: Upload video
         uses: actions/upload-artifact@v7
         with:

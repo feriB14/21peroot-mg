@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERoot Panel</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com">
+<style>
+:root{color-scheme:light dark}body{font:16px/1.5 system-ui;max-width:34rem;margin:auto;padding:1rem}
+input,button{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;margin:.3rem 0 1rem}button{font-weight:600}
+pre{white-space:pre-wrap;border:1px solid #8886;border-radius:8px;padding:.7rem}
+</style></head><body>
+<h1>PERoot Panel</h1>
+<label>Repo (pemilik/nama)<input id="repo" value="feriB14/21peroot-mg"></label>
+<label>Token GitHub (izin Contents: Read and write, repo ini saja)<input id="token" type="password" autocomplete="off"></label>
+<label>Konfigurasi video (.json)<input id="json" type="file" accept=".json"></label>
+<label>Visual custom (.tsx, opsional)<input id="tsx" type="file" accept=".tsx" multiple></label>
+<button id="go">Unggah dan render</button>
+<pre id="log">Pilih file JSON.</pre>
+<script>
+const $ = (id) => document.getElementById(id);
+const log = (t) => { $('log').textContent += '\n' + t; };
+const slug = (n) => n.toLowerCase().replace(/\.(json|tsx)$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function check(text) {
+  const p = JSON.parse(text);
+  if (!Array.isArray(p.scenes) || p.scenes.length < 12) throw new Error('Minimal 12 scene.');
+  const total = p.scenes.reduce((a, s) => a + Number(s.duration), 0);
+  if (p.duration < 120 || Math.abs(total - p.duration) > 0.001) throw new Error(`duration=${p.duration}, total scene=${total}. Harus sama dan minimal 120.`);
+  return p;
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/${path}`, {
+    ...options,
+    headers: { Authorization: `Bearer ${$('token').value.trim()}`, Accept: 'application/vnd.github+json' },
+  });
+  if (res.status === 404 && !options.method) return null;
+  if (!res.ok) throw new Error(`GitHub ${res.status}: ${(await res.json()).message}`);
+  return res.json();
+}
+
+async function put(path, text) {
+  const old = await api(`contents/${path}?ref=main`);
+  let bin = '';
+  for (const b of new TextEncoder().encode(text)) bin += String.fromCharCode(b);
+  const res = await api(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `panel: ${path}`, content: btoa(bin), sha: old?.sha, branch: 'main' }) });
+  log('Terunggah: ' + path);
+  return res;
+}
+
+$('json').onchange = async () => {
+  try {
+    const p = check(await $('json').files[0].text());
+    $('log').textContent = `${p.title}\n${p.scenes.length} scene, ${p.duration} detik`;
+  } catch (e) { $('log').textContent = 'JSON bermasalah: ' + e.message; }
+};
+
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  try {
+    const file = $('json').files[0];
+    if (!file || !$('token').value) throw new Error('Isi token dan pilih file JSON.');
+    const text = await file.text();
+    check(text);
+    for (const t of $('tsx').files) await put(`src/custom/${slug(t.name)}.tsx`, await t.text());
+    // Cap waktu memastikan file selalu berubah, sehingga render selalu terpicu.
+    const name = slug(file.name);
+    if (name === 'default') throw new Error('Ganti nama file, default.json dipakai oleh test.');
+    const data = JSON.parse(text);
+    data.description = `${String(data.description).replace(/ \[\d+\]$/, '')} [${Date.now()}]`;
+    await put(`projects/${name}.json`, JSON.stringify(data, null, 2));
+    log(`Render dimulai otomatis. Pantau dan unduh di:\nhttps://github.com/${$('repo').value.trim()}/actions`);
+  } catch (e) { log('Gagal: ' + e.message); }
+  $('go').disabled = false;
+};
+</script></body></html>
