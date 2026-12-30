@@ -1,0 +1,411 @@
+{
+  "title": "Jejak Sejarah Lamongan",
+  "description": "Sejarah singkat Lamongan dari masa Airlangga sampai kini.",
+  "duration": 150,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "theme": {
+    "text": "#f6f1e9",
+    "accent": "#ffc36b",
+    "shadow": "#070a14"
+  },
+  "subtitles": {
+    "enabled": true
+  },
+  "audio": {
+    "enabled": true,
+    "music": null,
+    "musicVolume": 0.8,
+    "narrationDir": null,
+    "ducking": 0.65
+  },
+  "visualizer": true,
+  "output": "sejarah-lamongan.mp4",
+  "scenes": [
+    {
+      "id": "pembuka",
+      "duration": 12.5,
+      "visual": "dawn",
+      "background": [
+        "#0b1030",
+        "#6b3f5e"
+      ],
+      "kicker": "Prolog",
+      "title": "{title}",
+      "narration": "Di utara Jawa Timur, dilalui Bengawan Solo, ada tanah dengan cerita panjang. Inilah Lamongan.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 30,
+          "zoom": 1.0
+        },
+        "to": {
+          "x": 0,
+          "y": -20,
+          "zoom": 1.14
+        }
+      },
+      "transitionIn": "fade",
+      "transitionOut": "zoom",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "airlangga",
+      "duration": 12.5,
+      "visual": "village",
+      "background": [
+        "#101a3c",
+        "#38456e"
+      ],
+      "kicker": "Abad ke-11",
+      "title": "Jejak Raja Airlangga",
+      "narration": "Prasasti dari masa Airlangga banyak ditemukan di sini, di antaranya Prasasti Cane dan Pamwatan.",
+      "camera": {
+        "from": {
+          "x": -50,
+          "y": 0,
+          "zoom": 1.1
+        },
+        "to": {
+          "x": 50,
+          "y": 0,
+          "zoom": 1.1
+        }
+      },
+      "transitionIn": "zoom",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "lumbung",
+      "duration": 12.5,
+      "visual": "sprout",
+      "background": [
+        "#14233f",
+        "#4f7a63"
+      ],
+      "kicker": "Agraris",
+      "title": "Tanah tani sejak lama",
+      "narration": "Sejumlah prasasti itu juga menyinggung beras dan ternak. Kehidupan agraris sudah lama tumbuh di wilayah ini.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 20,
+          "zoom": 1.12
+        },
+        "to": {
+          "x": 0,
+          "y": -20,
+          "zoom": 1.0
+        }
+      },
+      "transitionIn": "fade",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "biluluk",
+      "duration": 12.5,
+      "visual": "gears",
+      "background": [
+        "#2a1822",
+        "#6e3b32"
+      ],
+      "kicker": "Majapahit",
+      "title": "Desa istimewa Biluluk",
+      "narration": "Pada masa Majapahit, Prasasti Biluluk mencatat desa berstatus istimewa, lengkap dengan aturan menimba air garam.",
+      "camera": {
+        "from": {
+          "x": 40,
+          "y": 20,
+          "zoom": 1.12
+        },
+        "to": {
+          "x": -30,
+          "y": -10,
+          "zoom": 1.0
+        }
+      },
+      "transitionIn": "slide",
+      "transitionOut": "wipe",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "drajat",
+      "duration": 12.5,
+      "visual": "network",
+      "background": [
+        "#061a2e",
+        "#0f4a5c"
+      ],
+      "kicker": "Pesisir utara",
+      "title": "Dakwah Sunan Drajat",
+      "narration": "Di pesisir Paciran, Sunan Drajat menyebarkan Islam. Ia dikenang karena ajaran kepedulian kepada sesama.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.18
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0.98
+        }
+      },
+      "transitionIn": "zoom",
+      "transitionOut": "zoom",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "sendang",
+      "duration": 12.5,
+      "visual": "custom:gapura",
+      "background": [
+        "#12082b",
+        "#3a1c63"
+      ],
+      "kicker": "Sendang Duwur",
+      "title": "Masjid dan gapura bersayap",
+      "narration": "Di bukit Sendang Duwur, gapura bersayap memadukan budaya lama dan Islam. Candrasengkala masjidnya menunjuk tahun 1561.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0.95
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.15
+        }
+      },
+      "transitionIn": "iris",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "rangga",
+      "duration": 12.5,
+      "visual": "paths",
+      "background": [
+        "#10202b",
+        "#2d5560"
+      ],
+      "kicker": "Utusan Giri",
+      "title": "Perjalanan Rangga Hadi",
+      "narration": "Seorang santri Giri bernama Rangga Hadi ditugaskan berdakwah dan menata pemerintahan di kawasan Lamongan.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 60,
+          "zoom": 1.15
+        },
+        "to": {
+          "x": 0,
+          "y": -30,
+          "zoom": 1.0
+        }
+      },
+      "transitionIn": "wipe",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "harijadi",
+      "duration": 12.5,
+      "visual": "clock",
+      "background": [
+        "#171232",
+        "#3c2a52"
+      ],
+      "kicker": "Hari jadi",
+      "title": "26 Mei 1569",
+      "narration": "Menurut buku wasiat Sunan Giri, pada tanggal itu ia diwisuda sebagai Tumenggung Surajaya, adipati pertama Lamongan.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0.92
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.14
+        }
+      },
+      "transitionIn": "iris",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "tick"
+        }
+      ]
+    },
+    {
+      "id": "mbahlamong",
+      "duration": 12.5,
+      "visual": "village",
+      "background": [
+        "#101a3c",
+        "#38456e"
+      ],
+      "kicker": "Nama",
+      "title": "Sang Mbah Lamong",
+      "narration": "Rangga Hadi dikenal sebagai Mbah Lamong. Namanya dikaitkan dengan kata momong, yang berarti mengayomi.",
+      "camera": {
+        "from": {
+          "x": 40,
+          "y": 0,
+          "zoom": 1.05
+        },
+        "to": {
+          "x": -40,
+          "y": 0,
+          "zoom": 1.15
+        }
+      },
+      "transitionIn": "fade",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "kini",
+      "duration": 12.5,
+      "visual": "city",
+      "background": [
+        "#0c1430",
+        "#2f4a75"
+      ],
+      "kicker": "Masa kini",
+      "title": "Merantau, tetap berakar",
+      "narration": "Kini banyak warga Lamongan merantau ke berbagai kota, membawa kerja keras dan ikatan pada kampung halaman.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": -70,
+          "zoom": 1.05
+        },
+        "to": {
+          "x": 0,
+          "y": 30,
+          "zoom": 1.05
+        }
+      },
+      "transitionIn": "slide",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "rasa",
+      "duration": 12.5,
+      "visual": "custom:soto",
+      "background": [
+        "#1b2140",
+        "#6a4a4b"
+      ],
+      "kicker": "Kuliner",
+      "title": "Rasa yang ke mana-mana",
+      "narration": "Soto Lamongan dan warung pecel lele membuat nama daerah ini akrab di telinga banyak orang Indonesia.",
+      "camera": {
+        "from": {
+          "x": 60,
+          "y": 0,
+          "zoom": 1.08
+        },
+        "to": {
+          "x": -60,
+          "y": 0,
+          "zoom": 1.08
+        }
+      },
+      "transitionIn": "fade",
+      "transitionOut": "zoom",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "penutup",
+      "duration": 12.5,
+      "visual": "dawn",
+      "background": [
+        "#0b1030",
+        "#6b3f5e"
+      ],
+      "kicker": "Epilog",
+      "title": "Warisan untuk dijaga",
+      "narration": "Sejarah Lamongan masih terus digali. Mari rawat jejaknya. Punya cerita dari kampungmu? Bagikan di kolom komentar.",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 20,
+          "zoom": 1.16
+        },
+        "to": {
+          "x": 0,
+          "y": -20,
+          "zoom": 1.0
+        }
+      },
+      "transitionIn": "zoom",
+      "transitionOut": "fade",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "boom"
+        }
+      ]
+    }
+  ]
+}
