@@ -14,3 +14,13 @@ export function buildTimeline(p: Project): { slots: Slot[]; total: number } {
   });
   return { slots, total: from };
 }
+
+/** Perpanjang scene yang narasinya lebih panjang dari durasinya (0,7 s jeda awal + 0,8 s akhir). */
+export function fitToVoice(p: Project, voice: Record<string, number>): Project {
+  const scenes = p.scenes.map((s) => {
+    const need = Math.ceil(((voice[s.id] ?? 0) + 1.5) * p.fps) / p.fps;
+    return voice[s.id] && need > s.duration ? { ...s, duration: need } : s;
+  });
+  const frames = scenes.reduce((a, s) => a + Math.round(s.duration * p.fps), 0);
+  return { ...p, scenes, duration: frames / p.fps };
+}

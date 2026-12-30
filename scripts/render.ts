@@ -5,7 +5,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync,
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
 import { ensureBrowser, renderMedia, renderStill, selectComposition } from '@remotion/renderer';
-import { buildTimeline } from '../src/engine/timeline';
+import { buildTimeline, fitToVoice } from '../src/engine/timeline';
+import type { Project } from '../src/config/schema';
 import { buildCues, toSrt } from '../src/subtitles/cues';
 import { arg, configPath, duration, ffmpeg, flag, loadProject, narrationFiles } from './lib';
 import { qc } from './qc';
@@ -19,16 +20,31 @@ const sourceHash = (extra: string) => {
   return h.digest('hex').slice(0, 10);
 };
 
+function synthesize(p: Project): Record<string, string> {
+  if (!p.tts || !p.audio.enabled) return {};
+  const local = narrationFiles(p);
+  const dir = path.join('output/tts', p.output.replace(/\.mp4$/, ''));
+  mkdirSync(dir, { recursive: true });
+  const jobs = p.scenes.filter((s) => !local[s.id]).map((s) => ({ id: s.id, text: s.narration, file: path.join(dir, `${s.id}.mp3`) }));
+  writeFileSync(`${dir}/jobs.json`, JSON.stringify({ voice: p.tts.voice, rate: p.tts.rate, jobs }));
+  console.log(`Membuat narasi TTS (${p.tts.voice}) untuk ${jobs.length} scene...`);
+  execFileSync('python3', ['scripts/tts.py', `${dir}/jobs.json`], { stdio: 'inherit' });
+  return Object.fromEntries(jobs.map((j) => [j.id, j.file]));
+}
+
 async function main() {
-  const project = loadProject(configPath());
-  const { slots, total } = buildTimeline(project);
+  const loaded = loadProject(configPath());
   const preview = flag('preview');
   const stills = flag('stills');
   const draft = preview || stills;
   mkdirSync('output', { recursive: true });
 
-  const voices = narrationFiles(project);
-  const cues = buildCues(project, Object.fromEntries(Object.entries(voices).map(([id, f]) => [id, duration(f)])));
+  // Rekaman sendiri didahulukan; TTS hanya mengisi scene yang belum punya rekaman.
+  const voices = { ...synthesize(loaded), ...narrationFiles(loaded) };
+  const lengths = Object.fromEntries(Object.entries(voices).map(([id, f]) => [id, duration(f)]));
+  const project = fitToVoice(loaded, lengths);
+  const { slots, total } = buildTimeline(project);
+  const cues = buildCues(project, lengths);
   const base = path.join('output', project.output.replace(/\.mp4$/, ''));
   writeFileSync(`${base}.srt`, toSrt(cues));
 

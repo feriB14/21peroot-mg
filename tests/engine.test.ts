@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import json from '../projects/default.json';
 import { parseProject } from '../src/config/schema';
 import { VISUALS } from '../src/config/visuals';
-import { buildTimeline, TRANSITION_FRAMES } from '../src/engine/timeline';
+import { buildTimeline, fitToVoice, TRANSITION_FRAMES } from '../src/engine/timeline';
 import { buildCues, toSrt } from '../src/subtitles/cues';
 import { loadProject } from '../scripts/lib';
 
@@ -72,4 +72,22 @@ describe('font & komposisi', () => {
     for (const v of VISUALS) expect(src).toContain(`${v}:`);
   });
   it('judul bisa dioverride', () => expect(loadProject('projects/default.json', 'Judul Baru').title).toBe('Judul Baru'));
+});
+
+describe('narasi TTS', () => {
+  it('scene diperpanjang hanya bila suara kepanjangan', () => {
+    const id = project.scenes[0].id;
+    expect(fitToVoice(project, { [id]: 5 }).duration).toBe(150);
+    const long = fitToVoice(project, { [id]: 14 });
+    expect(long.scenes[0].duration).toBeCloseTo(15.5);
+    expect(long.duration).toBeCloseTo(153);
+    expect(buildTimeline(long).total).toBe(4590);
+  });
+  it('menerima suara Indonesia, menolak engine lain', () => {
+    const c = clone();
+    c.tts = { engine: 'edge', voice: 'id-ID-ArdiNeural' };
+    expect(parseProject(c).tts?.rate).toBe('+0%');
+    c.tts.engine = 'x';
+    expect(() => parseProject(c)).toThrow(/tidak valid/);
+  });
 });

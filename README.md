@@ -50,3 +50,8 @@ Motion blur (menggandakan biaya render), suara narator, dan tracking kamera yang
 ## Panel web
 Aktifkan: Settings → Pages → Deploy from a branch → `main` / `/docs`. Buka https://ferib14.github.io/21peroot-mg/ , isi token fine-grained (repo ini saja, Contents: Read and write), unggah JSON dan TSX. Token tidak disimpan. Render otomatis berjalan setiap ada perubahan `projects/*.json` di `main`.
 Visual sendiri: `src/custom/<nama>.tsx` (lihat `cangkir.tsx`) lalu `"visual": "custom:<nama>"`. TSX dijalankan saat render, jadi unggah hanya kode yang Anda percaya.
+
+## Narasi otomatis (Edge TTS, opsional, bawaannya mati)
+Tambahkan di konfigurasi: `"tts": { "engine": "edge", "voice": "id-ID-ArdiNeural", "rate": "+0%" }` (suara wanita: `id-ID-GadisNeural`), dengan `audio.enabled: true`.
+Rekaman di `narrationDir` didahulukan. Scene diperpanjang bila narasi kepanjangan. Butuh internet saat render.
+**Risiko:** `edge-tts` memakai layanan Read Aloud Microsoft secara tidak resmi. Tidak ada izin komersial tertulis dan layanan bisa berhenti kapan saja. Untuk video yang dimonetisasi, pakai rekaman sendiri.

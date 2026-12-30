@@ -39,6 +39,11 @@ export const projectSchema = z.strictObject({
     ducking: z.number().min(0).max(1),
   }),
   visualizer: z.boolean(),
+  tts: z.strictObject({
+    engine: z.literal('edge'),
+    voice: z.string().regex(/^[a-z]{2}-[A-Z]{2}-\w+Neural$/, 'contoh: id-ID-ArdiNeural'),
+    rate: z.string().regex(/^[+-]\d{1,2}%$/, 'contoh: +0% atau -5%').default('+0%'),
+  }).optional(),
   output: z.string().regex(/^[\w-]+\.mp4$/, 'nama output harus *.mp4 tanpa folder'),
   scenes: z.array(sceneSchema).min(12, 'minimal 12 scene'),
 });
